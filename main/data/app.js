@@ -77,6 +77,9 @@ document.querySelectorAll('[data-go]').forEach(el => {
     const target = el.dataset.go;
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
     document.getElementById('screen-' + target).classList.add('active');
+    /* пока экран скрыт, scrollTop не применяется - прокручиваем барабаны заново */
+    if (target === 'dawn') [drAlarmH, drAlarmM].forEach(d => d.setValue(d.getValue()));
+    if (target === 'dusk') [drSleepH, drSleepM].forEach(d => d.setValue(d.getValue()));
     window.scrollTo({ top: 0, behavior: 'instant' });
   });
 });
@@ -350,14 +353,14 @@ function refreshUI(s) {
   }
 
   if (eveOn) {
-    if (alarmOn) {
-      let sh = mod24(s.alarm_h - sleepHb);
-      if (duskInfo) duskInfo.innerHTML = 'Начнётся в <b>' + fmtHM(sh, s.alarm_m) + '</b> · ' + sleepHb + ' ч до будильника';
-      if (sceneDuskSub) sceneDuskSub.innerHTML = 'Закат в <b>' + fmtHM(sh, s.alarm_m) + '</b>';
-    } else {
-      if (duskInfo) duskInfo.innerHTML = 'Начнётся в <b>' + fmtHM(s.sleep_h, s.sleep_m) + '</b>';
-      if (sceneDuskSub) sceneDuskSub.innerHTML = 'Закат в <b>' + fmtHM(s.sleep_h, s.sleep_m) + '</b>';
-    }
+    /* выбранное время - это момент, когда лампа уже погасла */
+    const endMin = alarmOn ? mod24(s.alarm_h - sleepHb) * 60 + s.alarm_m
+                           : s.sleep_h * 60 + s.sleep_m;
+    const startMin = (endMin - s.dusk + 1440) % 1440;
+    const startStr = fmtHM(Math.floor(startMin / 60), startMin % 60);
+    const endStr = fmtHM(Math.floor(endMin / 60), endMin % 60);
+    if (duskInfo) duskInfo.innerHTML = 'Начнётся в <b>' + startStr + '</b> · погаснет в <b>' + endStr + '</b>';
+    if (sceneDuskSub) sceneDuskSub.innerHTML = 'Погаснет в <b>' + endStr + '</b>';
   } else {
     if (alarmOn && duskInfo) duskInfo.textContent = 'Вечерний сценарий выключен';
     if (sceneDuskSub) sceneDuskSub.textContent = 'Выключен';
