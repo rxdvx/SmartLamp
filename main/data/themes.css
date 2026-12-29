@@ -1,0 +1,185 @@
+/* ============ DARK (default) ============ */
+[data-theme="dark"] {
+    --bg: #000000;
+    --card: #1c1c1e;
+    --text: #ffffff;
+    --text-2: #98989d;
+    --text-3: #636366;
+    --accent: #ffb340;
+    --accent-dim: rgba(255, 179, 64, 0.15);
+    --accent-text: #000000;
+    --warn: #ff453a;
+    --warn-dim: rgba(255, 69, 58, 0.15);
+    --sep: rgba(84, 84, 88, 0.4);
+    --input-bg: #2c2c2e;
+    --switch-off: #39393d;
+    --shadow-card: 0 2px 6px rgba(0, 0, 0, .25), 0 1px 2px rgba(0, 0, 0, .15);
+    --shadow-tile: 0 4px 10px rgba(0, 0, 0, .3), 0 2px 4px rgba(0, 0, 0, .2);
+    --shadow-scene: 0 3px 8px rgba(0, 0, 0, .28), 0 1px 2px rgba(0, 0, 0, .18);
+    --thumb-shadow: 0 2px 8px rgba(0, 0, 0, .5);
+    --radius-card: 18px;
+    --radius-tile: 20px;
+    --radius-btn: 14px;
+    --radius-input: 10px;
+    --font-main: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+    --card-border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* ============ LIGHT ============ */
+[data-theme="light"] {
+    --bg: #f2f2f7;
+    --card: #ffffff;
+    --text: #000000;
+    --text-2: #8e8e93;
+    --text-3: #c7c7cc;
+    --accent: #ff9500;
+    --accent-dim: rgba(255, 149, 0, 0.12);
+    --accent-text: #ffffff;
+    --warn: #ff3b30;
+    --warn-dim: rgba(255, 59, 48, 0.12);
+    --sep: rgba(60, 60, 67, 0.12);
+    --input-bg: #efeff4;
+    --switch-off: #e5e5ea;
+    --shadow-card: 0 2px 6px rgba(0, 0, 0, .04), 0 1px 2px rgba(0, 0, 0, .05);
+    --shadow-tile: 0 4px 12px rgba(0, 0, 0, .06), 0 2px 4px rgba(0, 0, 0, .04);
+    --shadow-scene: 0 3px 8px rgba(0, 0, 0, .05), 0 1px 2px rgba(0, 0, 0, .05);
+    --thumb-shadow: 0 2px 8px rgba(0, 0, 0, .15);
+    --radius-card: 18px;
+    --radius-tile: 20px;
+    --radius-btn: 14px;
+    --radius-input: 10px;
+    --font-main: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+    --card-border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+/* ============ FLIPPER ZERO ============ */
+/* ============ FLIPPER ZERO ============ */
+[data-theme="flipper"] {
+    --bg: #0a0500;
+    --card: #1a0f00;
+    --text: #ffffff;
+    --text-2: #ffd6a8;
+    --text-3: #a87a4c;
+    --accent: #ff8200;
+    --accent-dim: rgba(255, 130, 0, 0.18);
+    --accent-text: #000000;
+    --warn: #ff5500;
+    --warn-dim: rgba(255, 85, 0, 0.18);
+    --sep: rgba(255, 130, 0, 0.3);
+    --input-bg: #2a1500;
+    --switch-off: #2a1500;
+    --shadow-card: 0 0 12px rgba(255, 130, 0, 0.15);
+    --shadow-tile: 0 0 14px rgba(255, 130, 0, 0.18);
+    --shadow-scene: 0 0 12px rgba(255, 130, 0, 0.15);
+    --thumb-shadow: 0 0 8px rgba(255, 130, 0, 0.5);
+    --radius-card: 20px;
+    --radius-tile: 22px;
+    --radius-btn: 14px;
+    --radius-input: 12px;
+    --font-main: "JetBrains Mono", "Consolas", "Courier New", monospace;
+    --card-border: 1px solid rgba(255, 130, 0, 0.55);
+}
+
+/* Оранжевая клетка на коричневатом фоне для карточек */
+[data-theme="flipper"] .card,
+[data-theme="flipper"] .tile,
+[data-theme="flipper"] .scene-btn {
+    background-color: #1a0f00;
+    background-image:
+        repeating-linear-gradient(0deg,
+            transparent 0,
+            transparent 16px,
+            rgba(255, 130, 0, 0.07) 16px,
+            rgba(255, 130, 0, 0.07) 17px),
+        repeating-linear-gradient(90deg,
+            transparent 0,
+            transparent 16px,
+            rgba(255, 130, 0, 0.07) 16px,
+            rgba(255, 130, 0, 0.07) 17px);
+}
+
+/* Чуть более тёплый фон на активной плитке */
+[data-theme="flipper"] .tile.active {
+    background-color: #2a1500;
+}
+
+/* ============ WATCH DOGS ============ */
+[data-theme="watchdogs"] {
+    --bg: #000000;
+    --card: #0a0a0a;
+    --text: #e8e8e8;
+    --text-2: #6a7a7a;
+    --text-3: #3a4a4a;
+    --accent: #00ffff;
+    --accent-dim: rgba(0, 255, 255, 0.1);
+    --accent-text: #000000;
+    --warn: #ff0066;
+    --warn-dim: rgba(255, 0, 102, 0.15);
+    --sep: rgba(0, 255, 255, 0.15);
+    --input-bg: #0f0f0f;
+    --switch-off: #1a2a2a;
+    --shadow-card: 0 0 12px rgba(0, 255, 255, 0.08);
+    --shadow-tile: 0 0 14px rgba(0, 255, 255, 0.1);
+    --shadow-scene: 0 0 12px rgba(0, 255, 255, 0.08);
+    --thumb-shadow: 0 0 8px rgba(0, 255, 255, 0.6);
+    --radius-card: 2px;
+    --radius-tile: 2px;
+    --radius-btn: 2px;
+    --radius-input: 2px;
+    --font-main: "Fira Code", "JetBrains Mono", "Consolas", monospace;
+    --card-border: 1px solid rgba(0, 255, 255, 0.25);
+}
+
+/* ============ TERMINAL ============ */
+[data-theme="terminal"] {
+    --bg: #000800;
+    --card: #001200;
+    --text: #33ff33;
+    --text-2: #1a8c1a;
+    --text-3: #0d4d0d;
+    --accent: #00ff00;
+    --accent-dim: rgba(0, 255, 0, 0.1);
+    --accent-text: #000000;
+    --warn: #ffaa00;
+    --warn-dim: rgba(255, 170, 0, 0.15);
+    --sep: rgba(0, 255, 0, 0.2);
+    --input-bg: #001a00;
+    --switch-off: #003300;
+    --shadow-card: 0 0 10px rgba(0, 255, 0, 0.1);
+    --shadow-tile: 0 0 12px rgba(0, 255, 0, 0.12);
+    --shadow-scene: 0 0 10px rgba(0, 255, 0, 0.1);
+    --thumb-shadow: 0 0 6px rgba(0, 255, 0, 0.6);
+    --radius-card: 2px;
+    --radius-tile: 2px;
+    --radius-btn: 2px;
+    --radius-input: 2px;
+    --font-main: "Consolas", "Courier New", monospace;
+    --card-border: 1px solid rgba(0, 255, 0, 0.3);
+}
+
+/* ============ AMBER ============ */
+[data-theme="amber"] {
+    --bg: #100800;
+    --card: #1a0f00;
+    --text: #ffb000;
+    --text-2: #886000;
+    --text-3: #443000;
+    --accent: #ffb000;
+    --accent-dim: rgba(255, 176, 0, 0.15);
+    --accent-text: #100800;
+    --warn: #ff6600;
+    --warn-dim: rgba(255, 102, 0, 0.15);
+    --sep: rgba(255, 176, 0, 0.2);
+    --input-bg: #201200;
+    --switch-off: #331800;
+    --shadow-card: 0 0 10px rgba(255, 176, 0, 0.1);
+    --shadow-tile: 0 0 12px rgba(255, 176, 0, 0.12);
+    --shadow-scene: 0 0 10px rgba(255, 176, 0, 0.1);
+    --thumb-shadow: 0 0 6px rgba(255, 176, 0, 0.6);
+    --radius-card: 8px;
+    --radius-tile: 10px;
+    --radius-btn: 8px;
+    --radius-input: 6px;
+    --font-main: "Consolas", "Courier New", monospace;
+    --card-border: 1px solid rgba(255, 176, 0, 0.3);
+}

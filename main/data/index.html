@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Светильник</title>
+  <script>
+    (function () {
+      var t = localStorage.getItem('lamp_theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+
+      var COLORS = {
+        dark: { bg: '#000000', accent: '#ffb340' },
+        light: { bg: '#f2f2f7', accent: '#ff9500' },
+        flipper: { bg: '#0a0500', accent: '#ff8200' },
+        watchdogs: { bg: '#000000', accent: '#00ffff' },
+        terminal: { bg: '#000800', accent: '#00ff00' },
+        amber: { bg: '#100800', accent: '#ffb000' },
+      };
+      var c = COLORS[t] || COLORS.dark;
+      document.documentElement.style.setProperty('--splash-bg', c.bg);
+      document.documentElement.style.setProperty('--splash-accent', c.accent);
+    })();
+  </script>
+  <style>
+    /* Критические стили — без FOUC */
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--splash-bg, #000);
+    }
+
+    .screen {
+      display: none;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    #splash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--splash-bg, #000);
+      transition: opacity .35s ease;
+    }
+
+    #splash.fade {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #splash-spinner {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 3px solid rgba(128, 128, 128, 0.15);
+      border-top-color: var(--splash-accent, #ffb340);
+      animation: splash-spin 0.9s linear infinite;
+    }
+
+    #splash {
+      animation: splash-auto 300ms ease 1.5s forwards;
+    }
+
+    @keyframes splash-auto {
+      to {
+        opacity: 0;
+        pointer-events: none;
+        visibility: hidden;
+      }
+    }
+
+    @keyframes splash-spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/themes.css">
+</head>
+
+<body>
+
+  <body>
+
+    <div id="splash">
+      <div id="splash-spinner"></div>
+    </div>
+
+    <!-- ======================== MAIN ======================== -->
+    <div class="screen active" id="screen-main">
+      <header class="header-main">
+        <h1>Светильник</h1>
+        <button class="icon-btn" id="theme-btn" aria-label="Сменить тему"></button>
+      </header>
+
+      <div class="wifi-banner" id="wifi-banner">
+        Нет связи с домашней сетью. Светильник работает по внутренним часам — будильник сработает вовремя.
+      </div>
+
+      <div class="card time-card">
+        <div class="time-big" id="time-now">--:--</div>
+        <div class="state-row">
+          <div class="state-dot" id="state-dot"></div>
+          <span class="state-text" id="state-now">—</span>
+          <span class="badge" id="alarm-badge">—</span>
+        </div>
+      </div>
+
+      <div class="tiles">
+        <button class="tile" id="tile-manual" data-go="manual">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4" />
+            <path
+              d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <span class="tile-label">Ручной</span>
+        </button>
+        <button class="tile" id="tile-scenes" data-go="scenes">
+          <svg viewBox="0 0 24 24">
+            <path d="M17 18a5 5 0 0 0-10 0" />
+            <line x1="12" y1="2" x2="12" y2="9" />
+            <line x1="4.22" y1="10.22" x2="5.64" y2="11.64" />
+            <line x1="1" y1="18" x2="3" y2="18" />
+            <line x1="21" y1="18" x2="23" y2="18" />
+            <line x1="18.36" y1="11.64" x2="19.78" y2="10.22" />
+            <line x1="23" y1="22" x2="1" y2="22" />
+            <polyline points="8 6 12 2 16 6" />
+          </svg>
+          <span class="tile-label">Сценарии</span>
+        </button>
+        <button class="tile" id="tile-settings" data-go="settings">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="3" />
+            <path
+              d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68 1.65 1.65 0 0 0 10 3.17V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.32 9c.15.35.4.65.73.85.33.2.71.3 1.1.31H21a2 2 0 0 1 0 4h-.09c-.39 0-.77.11-1.1.31-.33.2-.58.5-.73.85z" />
+          </svg>
+          <span class="tile-label">Настройки</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ======================== MANUAL ======================== -->
+    <div class="screen" id="screen-manual">
+      <header class="header-back">
+        <button class="back-btn" data-go="main">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+            stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+          Назад
+        </button>
+        <h2>Ручной режим</h2>
+        <div></div>
+      </header>
+
+      <div class="card">
+        <div class="row">
+          <span class="row-label">Включён</span>
+          <label class="switch"><input type="checkbox" id="chk-manual"><span class="slider"></span></label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="slider-labels">
+          <span>Яркость</span>
+          <span id="lbl-bright">255</span>
+        </div>
+        <input type="range" id="rng-bright" min="0" max="255" value="255">
+      </div>
+    </div>
+
+    <!-- ======================== SCENES ======================== -->
+    <div class="screen" id="screen-scenes">
+      <header class="header-back">
+        <button class="back-btn" data-go="main">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+            stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+          Назад
+        </button>
+        <h2>Сценарии</h2>
+        <div></div>
+      </header>
+
+      <button class="scene-btn" data-go="dawn">
+        <div class="scene-icon">🌝</div>
+        <div class="scene-info">
+          <div class="scene-title">Рассвет</div>
+          <div class="scene-sub" id="scene-dawn-sub">Выключен</div>
+        </div>
+        <svg class="scene-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+          stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6" />
+        </svg>
+      </button>
+
+      <button class="scene-btn" data-go="dusk">
+        <div class="scene-icon">🌚</div>
+        <div class="scene-info">
+          <div class="scene-title">Закат</div>
+          <div class="scene-sub" id="scene-dusk-sub">Выключен</div>
+        </div>
+        <svg class="scene-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+          stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- ======================== DAWN ======================== -->
+    <div class="screen" id="screen-dawn">
+      <header class="header-back">
+        <button class="back-btn" data-go="scenes">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+            stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+          Назад
+        </button>
+        <h2>Рассвет</h2>
+        <div></div>
+      </header>
+
+      <div class="card">
+        <div class="row">
+          <span class="row-label">Включён</span>
+          <label class="switch"><input type="checkbox" id="chk-morning"><span class="slider"></span></label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="time-row">
+          <div class="drum" id="dr-alarm-h"></div>
+          <div class="drum-colon">:</div>
+          <div class="drum" id="dr-alarm-m"></div>
+        </div>
+        <div class="info-line" id="dawn-info">—</div>
+      </div>
+
+      <div class="card">
+        <div class="row">
+          <span class="row-label">Длительность</span>
+          <select id="sel-dawn">
+            <option value="5">5 мин</option>
+            <option value="10">10 мин</option>
+            <option value="15">15 мин</option>
+            <option value="20" selected>20 мин</option>
+            <option value="25">25 мин</option>
+            <option value="30">30 мин</option>
+            <option value="40">40 мин</option>
+            <option value="50">50 мин</option>
+            <option value="60">60 мин</option>
+          </select>
+        </div>
+        <div class="row">
+          <span class="row-label">Горит после</span>
+          <select id="sel-keep">
+            <option value="0">сразу гасить</option>
+            <option value="1">1 мин</option>
+            <option value="5" selected>5 мин</option>
+            <option value="10">10 мин</option>
+            <option value="15">15 мин</option>
+            <option value="30">30 мин</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================== DUSK ======================== -->
+    <div class="screen" id="screen-dusk">
+      <header class="header-back">
+        <button class="back-btn" data-go="scenes">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+            stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+          Назад
+        </button>
+        <h2>Закат</h2>
+        <div></div>
+      </header>
+
+      <div class="card">
+        <div class="row">
+          <span class="row-label">Включён</span>
+          <label class="switch"><input type="checkbox" id="chk-evening"><span class="slider"></span></label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div id="dusk-auto" class="hidden">
+          <div class="info-line" id="dusk-info">—</div>
+          <div class="row">
+            <span class="row-label">За сколько до будильника</span>
+            <select id="sel-sleep-hb">
+              <option value="1">1 ч</option>
+              <option value="2">2 ч</option>
+              <option value="3">3 ч</option>
+              <option value="4">4 ч</option>
+              <option value="5">5 ч</option>
+              <option value="6">6 ч</option>
+              <option value="7">7 ч</option>
+              <option value="8" selected>8 ч</option>
+              <option value="9">9 ч</option>
+              <option value="10">10 ч</option>
+              <option value="11">11 ч</option>
+              <option value="12">12 ч</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="dusk-manual" class="hidden">
+          <div class="info-line">Задайте время вручную</div>
+          <div class="time-row">
+            <div class="drum" id="dr-sleep-h"></div>
+            <div class="drum-colon">:</div>
+            <div class="drum" id="dr-sleep-m"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row">
+          <span class="row-label">Длительность</span>
+          <select id="sel-dusk">
+            <option value="5">5 мин</option>
+            <option value="10">10 мин</option>
+            <option value="15">15 мин</option>
+            <option value="20" selected>20 мин</option>
+            <option value="25">25 мин</option>
+            <option value="30">30 мин</option>
+            <option value="40">40 мин</option>
+            <option value="50">50 мин</option>
+            <option value="60">60 мин</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================== SETTINGS ======================== -->
+    <div class="screen" id="screen-settings">
+      <header class="header-back">
+        <button class="back-btn" data-go="main">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+            stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+          Назад
+        </button>
+        <h2>Настройки</h2>
+        <div></div>
+      </header>
+
+      <div class="card">
+        <div class="row">
+          <span class="row-label">Тема</span>
+          <select id="sel-theme">
+            <option value="dark">Тёмная</option>
+            <option value="light">Светлая</option>
+            <option value="flipper">Flipper Zero</option>
+            <option value="watchdogs">Watch Dogs</option>
+            <option value="terminal">Терминал</option>
+            <option value="amber">Янтарный</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Домашняя сеть</div>
+        <div class="info-line" id="wifi-status-line">Не настроена</div>
+
+        <div class="field field-compact">
+          <label>Не искать Wi-Fi</label>
+          <label class="switch switch-sm"><input type="checkbox" id="chk-skip-setup"><span
+              class="slider"></span></label>
+        </div>
+        <div class="hint hint-sm">
+          Лампа перестанет «дышать». Время можно синхронизировать вручную.
+        </div>
+
+        <div id="wifi-setup-section">
+          <button class="btn" id="btn-wifi-scan">Найти сети</button>
+
+          <div id="wifi-scan-list" class="hidden" style="margin-top:10px;">
+            <div class="hint" style="margin-top:0;margin-bottom:8px;">Выберите сеть:</div>
+            <div id="wifi-scan-items"></div>
+          </div>
+
+          <div class="row" style="margin-top:10px;">
+            <span class="row-label">Сеть</span>
+            <input type="text" id="inp-wifi-ssid" placeholder="название">
+          </div>
+          <div class="row">
+            <span class="row-label">Пароль</span>
+            <input type="password" id="inp-wifi-pass" placeholder="пароль">
+          </div>
+          <button class="btn" id="btn-wifi-connect">Подключиться</button>
+          <button class="btn btn-secondary" id="btn-wifi-forget">Забыть сеть</button>
+          <div class="hint">Если отключить Wi-Fi — время может сбиваться. Синхронизируйте вручную.</div>
+        </div>
+      </div>
+
+
+      <div class="card">
+        <div class="row">
+          <span class="row-label">Время устройства</span>
+          <span class="mono" id="settings-time">--:--</span>
+        </div>
+        <div class="row">
+          <span class="row-label">Часы реального времени</span>
+          <span class="mono" id="settings-rtc">—</span>
+        </div>
+        <button class="btn" id="btn-sync-time">Синхронизировать с телефоном</button>
+        <button class="btn btn-secondary" id="btn-ntp-sync">Синхронизировать через интернет</button>
+      </div>
+
+      <div class="card">
+        <button class="btn btn-danger" id="btn-factory-reset">Сброс к заводским настройкам</button>
+      </div>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+
+</html>
